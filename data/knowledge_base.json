@@ -1,0 +1,509 @@
+{
+  "meta": {
+    "version": "2.0",
+    "derniere_mise_a_jour": "2024-12",
+    "source": "Données compilées — HCP Maroc, AMIC, CRI, Bank Al-Maghrib, CGEM",
+    "usage": "Fallback RAG quand ChromaDB est vide ou insuffisant"
+  },
+
+  "secteurs": {
+    "commerce_alimentaire": {
+      "description": "Le commerce alimentaire au Maroc englobe les épiceries de quartier (hanout), les supermarchés, les supérettes et les marchés traditionnels (souk). Il représente plus de 30% du commerce de détail national avec une forte composante informelle.",
+      "acteurs_majeurs_maroc": [
+        "Marjane (Groupe ONA-Ynna)", "Carrefour Maroc (Label'Vie)", "BIM Maroc",
+        "Acima", "Bim", "Atacadão", "épiceries de quartier (hanout)",
+        "Grossistes Derb Ghallef", "Souk hebdomadaire"
+      ],
+      "tendance_2024": "Croissant",
+      "tendance_detail": "Croissance portée par l'urbanisation, la classe moyenne et la demande de produits bio/locaux. Les grandes surfaces gagnent des parts face aux épiceries traditionnelles.",
+      "prix_reference": {"min": 30, "max": 600, "unite": "MAD/panier moyen"},
+      "prix_detail": {
+        "epicerie_quartier": {"min": 30, "max": 150, "commentaire": "Panier journalier"},
+        "supermarche": {"min": 200, "max": 600, "commentaire": "Panier hebdomadaire"},
+        "marges_distribution": "15-35% selon le produit"
+      },
+      "reglementation": [
+        "Loi 06-99 sur la liberté des prix et de la concurrence",
+        "Inscription au Registre de Commerce (RC) obligatoire",
+        "Patente annuelle",
+        "Conformité aux normes ONSSA (Office National de Sécurité Sanitaire)",
+        "Autorisation municipale d'exploitation",
+        "Affichage des prix obligatoire"
+      ],
+      "opportunites": [
+        "Demande croissante pour les produits bio et locaux",
+        "E-commerce alimentaire naissant au Maroc",
+        "Programmes d'agrégation agricole (Génération Green)",
+        "Tourisme gastronomique en développement"
+      ],
+      "menaces": [
+        "Concurrence des grandes surfaces (Marjane, Carrefour, BIM)",
+        "Inflation des prix des matières premières (2022-2024)",
+        "Changements climatiques impactant l'approvisionnement local",
+        "Commerce informel représentant 40-60% du secteur"
+      ],
+      "seuil_rentabilite_moyen_mois": 6,
+      "investissement_initial_min_mad": 50000,
+      "investissement_initial_max_mad": 300000,
+      "nb_moyen_concurrents_par_quartier": 8,
+      "taux_survie_3ans_pct": 55
+    },
+
+    "restauration": {
+      "description": "La restauration au Maroc est un secteur dynamique portée par le tourisme, la classe moyenne urbaine et la culture culinaire marocaine. Elle intègre les restaurants traditionnels (marocain), fast-food, cafés et la restauration collective.",
+      "acteurs_majeurs_maroc": [
+        "McDonald's Maroc", "KFC Maroc", "Pizza Hut", "Burger Baba",
+        "Dar Zitoun", "Chez Ali (Marrakech)", "Sofitel Royal Mansour",
+        "Chaînes locales (Café Clock, Amal)", "Restaurants familiaux indépendants"
+      ],
+      "tendance_2024": "Croissant",
+      "tendance_detail": "Rebond post-COVID fort, soutenu par le tourisme (14M visiteurs/an). Montée du food delivery (Jumia Food, Glovo Maroc). Émergence des concepts de restauration rapide locaux.",
+      "prix_reference": {"min": 35, "max": 350, "unite": "MAD/couvert"},
+      "prix_detail": {
+        "restauration_populaire": {"min": 35, "max": 80, "commentaire": "Petit restaurant de quartier"},
+        "restauration_moyenne_gamme": {"min": 80, "max": 180, "commentaire": "Restaurant familial"},
+        "restauration_haut_gamme": {"min": 180, "max": 600, "commentaire": "Restaurant gastronomique/touristique"},
+        "fast_food_local": {"min": 30, "max": 70, "commentaire": "Snack, sandwicherie"}
+      },
+      "reglementation": [
+        "Licence de débit de boissons (si alcool — complexe et restrictive)",
+        "Registre de Commerce",
+        "Autorisation municipale (plan de sécurité incendie)",
+        "Conformité aux normes ONSSA",
+        "Attestation sanitaire du personnel",
+        "Patente + ICE (Identifiant Commun de l'Entreprise)"
+      ],
+      "opportunites": [
+        "Tourisme en forte croissance (objectif 17M visiteurs 2026)",
+        "Livraison à domicile (Glovo, Jumia Food) — marché de 500M MAD",
+        "Concept 'farm-to-table' en essor",
+        "Franchises marocaines à l'international (Chez Ali)"
+      ],
+      "menaces": [
+        "Coût élevé de la location en zone touristique",
+        "Turnover important du personnel qualifié (cuisine)",
+        "Saisonnalité marquée dans les villes touristiques",
+        "Inflation alimentaire (hauile, farine, viande)"
+      ],
+      "seuil_rentabilite_moyen_mois": 10,
+      "investissement_initial_min_mad": 150000,
+      "investissement_initial_max_mad": 800000,
+      "nb_moyen_concurrents_par_quartier": 12,
+      "taux_survie_3ans_pct": 42
+    },
+
+    "services_numeriques": {
+      "description": "Les services numériques au Maroc couvrent le développement web/mobile, le marketing digital, le conseil IT, les centres d'appels (offshoring) et les startups technologiques. Le secteur est soutenu par Maroc Digital 2030.",
+      "acteurs_majeurs_maroc": [
+        "CGI Maroc", "IBM Maroc", "CapGemini Maroc (offshoring)",
+        "HPS (High Performance Systems)", "Inwi Business",
+        "UM6P Ventures (incubateur)", "Startups (Chari, Sooq, Chari.ma)",
+        "Agences digitales indépendantes (Casablanca, Rabat)"
+      ],
+      "tendance_2024": "Croissant",
+      "tendance_detail": "Le Maroc est le 2e hub IT d'Afrique. Programme Maroc Digital 2030. Boom du e-commerce post-COVID. Forte demande en développement mobile et cybersécurité.",
+      "prix_reference": {"min": 3000, "max": 50000, "unite": "MAD/projet ou MAD/mois (freelance)"},
+      "prix_detail": {
+        "site_web_vitrine": {"min": 3000, "max": 15000},
+        "application_mobile": {"min": 15000, "max": 80000},
+        "abonnement_marketing_digital": {"min": 2000, "max": 10000, "unite": "MAD/mois"},
+        "tarif_journalier_consultant": {"min": 800, "max": 3000, "unite": "MAD/jour"}
+      },
+      "reglementation": [
+        "Inscription OMPIC (Office Marocain de la Propriété Industrielle)",
+        "Loi 53-05 relative à l'échange électronique de données juridiques",
+        "CNDP (Commission Nationale de contrôle de la Protection des Données)",
+        "Auto-entrepreneur possible jusqu'à 200 000 MAD/an de CA",
+        "Convention collective du secteur informatique"
+      ],
+      "opportunites": [
+        "Maroc Digital 2030 (investissement public de 11 Mds MAD)",
+        "Offshoring IT vers la France/Europe (coût compétitif)",
+        "FinTech marocaine en expansion (Wafacash, CIH Digital)",
+        "Start-ups: accès à des incubateurs (Bidaya, Technopark)"
+      ],
+      "menaces": [
+        "Pénurie de talents qualifiés (exode des développeurs vers l'Europe)",
+        "Concurrence des ESN indiennes et est-européennes sur les prix",
+        "Délais de paiement des administrations publiques (clients)",
+        "Infrastructure réseau encore inégale hors grandes villes"
+      ],
+      "seuil_rentabilite_moyen_mois": 4,
+      "investissement_initial_min_mad": 20000,
+      "investissement_initial_max_mad": 100000,
+      "nb_moyen_concurrents_par_quartier": 3,
+      "taux_survie_3ans_pct": 63
+    },
+
+    "artisanat": {
+      "description": "L'artisanat marocain est un pilier identitaire et économique. Il représente 7% du PIB et emploie 2,4 millions de personnes. Les segments principaux : poterie, zellige, maroquinerie, bijouterie, tissage (tapis), bois sculpté.",
+      "acteurs_majeurs_maroc": [
+        "Maison de l'Artisan (réseau public)", "Coopératives Berbères",
+        "Ensemble Artisanal (Rabat, Marrakech)", "Marchands Souk El Had (Agadir)",
+        "Exportateurs privés (marché européen)", "Plateformes Artesanum, Etsy Maroc"
+      ],
+      "tendance_2024": "Stable",
+      "tendance_detail": "Le secteur est stable mais sous pression de la contrefaçon industrielle. L'exportation (Europe, Golfe) et le e-commerce international ouvrent des opportunités. Le Label 'Artisanat du Maroc' valorise les produits.",
+      "prix_reference": {"min": 50, "max": 15000, "unite": "MAD/pièce selon complexité"},
+      "prix_detail": {
+        "poterie_tajine": {"min": 50, "max": 400},
+        "tapis_berbere": {"min": 500, "max": 8000},
+        "maroquinerie_sac": {"min": 150, "max": 1500},
+        "zellige_m2": {"min": 300, "max": 1200},
+        "bijoux_argent": {"min": 100, "max": 2000}
+      },
+      "reglementation": [
+        "Carte d'artisan (délivrée par la Chambre d'Artisanat)",
+        "Label 'Artisanat du Maroc' (optionnel — valorisant)",
+        "Inscription Registre de Commerce si structure formelle",
+        "Taxe professionnelle (ancienne patente)",
+        "Avantages fiscaux pour les coopératives d'artisans"
+      ],
+      "opportunites": [
+        "Tourisme culturel (Marrakech, Fès) — achat direct touristes",
+        "E-commerce international (Etsy, Amazon Handmade)",
+        "Label 'Made in Morocco' de plus en plus valorisé",
+        "Vision 2030 artisanat (programme gouvernemental)"
+      ],
+      "menaces": [
+        "Concurrence des imitations industrielles chinoises moins chères",
+        "Vieillissement des artisans — transmission savoir-faire difficile",
+        "Dépendance au tourisme (vulnérabilité aux crises sanitaires)",
+        "Accès limité au financement bancaire pour les artisans"
+      ],
+      "seuil_rentabilite_moyen_mois": 8,
+      "investissement_initial_min_mad": 15000,
+      "investissement_initial_max_mad": 120000,
+      "nb_moyen_concurrents_par_quartier": 15,
+      "taux_survie_3ans_pct": 58
+    },
+
+    "transport": {
+      "description": "Le transport au Maroc comprend le transport routier de personnes (taxi, bus), le transport de marchandises (camionnage), la logistique et la livraison urbaine. Secteur régulé par le Ministère du Transport.",
+      "acteurs_majeurs_maroc": [
+        "CTM (Compagnie de Transport au Maroc)", "Supratours", "ONCF (ferroviaire)",
+        "Inwa (transport fluvial/maritime)", "Glovo Maroc (livraison)", "Jumia Food",
+        "Petit taxi (licence individuelle)", "Grand taxi (interurbain)",
+        "Transporteurs frigorifiques (agroalimentaire export)"
+      ],
+      "tendance_2024": "Croissant",
+      "tendance_detail": "Forte croissance de la logistique e-commerce. Programme national de développement des zones logistiques. Adoption des VTC (type Careem) en attente d'un cadre légal clair.",
+      "prix_reference": {"min": 5, "max": 50, "unite": "MAD/course (taxi) ou MAD/km (fret)"},
+      "prix_detail": {
+        "petit_taxi_course": {"min": 8, "max": 25},
+        "grand_taxi_trajet": {"min": 20, "max": 100},
+        "transport_fret_tonne_km": {"min": 1.5, "max": 3.5, "unite": "MAD/tonne-km"},
+        "livraison_derniere_mile": {"min": 15, "max": 50, "unite": "MAD/colis"}
+      },
+      "reglementation": [
+        "Licence de transport public (délai 6-18 mois — contingentée)",
+        "Carte grise professionnelle",
+        "Assurance responsabilité civile obligatoire (renforcée)",
+        "Visite technique annuelle obligatoire",
+        "Agrément Centre de formation professionnelle si taxi"
+      ],
+      "opportunites": [
+        "E-commerce en croissance — besoin de livraison last-mile",
+        "Zones Logistiques Accélérées (ZLA) — Zenata, Nouaceur",
+        "Electrification du parc de transport (aides gouvernementales)",
+        "Tourisme : navettes aéroport, excursions"
+      ],
+      "menaces": [
+        "Hausse des carburants (répercussion coûts opérationnels)",
+        "Saturation des routes urbaines dans les grandes villes",
+        "Pression des VTC non régulés (Uber-like non légaux)",
+        "Contingentement des licences taxi — barrière à l'entrée"
+      ],
+      "seuil_rentabilite_moyen_mois": 7,
+      "investissement_initial_min_mad": 80000,
+      "investissement_initial_max_mad": 500000,
+      "nb_moyen_concurrents_par_quartier": 5,
+      "taux_survie_3ans_pct": 61
+    },
+
+    "education_formation": {
+      "description": "Le secteur de l'éducation et la formation privée au Maroc est en forte expansion. Il couvre les écoles privées, les centres de formation professionnelle (CFP), les auto-écoles, les cours particuliers et le e-learning.",
+      "acteurs_majeurs_maroc": [
+        "Groupe Scolaire Al Madina", "Groupe Sup de Co Marrakech",
+        "ISCAE (public mais concurrence indirecte)", "Centre Ofppt (public)",
+        "Yabiladi Learn (e-learning)", "Darija.ma", "Centres de langues (British Council, Institut Français)",
+        "GRETIA (formation continue entreprises)", "Auto-écoles indépendantes"
+      ],
+      "tendance_2024": "Croissant",
+      "tendance_detail": "La réforme éducative 2022-2026 stimule l'enseignement privé. Le e-learning connaît un boom post-COVID. La demande de formation professionnelle qualifiante est très forte (chômage des jeunes 31%).",
+      "prix_reference": {"min": 200, "max": 5000, "unite": "MAD/mois ou MAD/formation"},
+      "prix_detail": {
+        "cours_particuliers": {"min": 80, "max": 300, "unite": "MAD/heure"},
+        "formation_professionnelle_courte": {"min": 500, "max": 3000, "unite": "MAD/formation"},
+        "scolarite_ecole_privee": {"min": 1500, "max": 6000, "unite": "MAD/mois"},
+        "e_learning_abonnement": {"min": 99, "max": 499, "unite": "MAD/mois"}
+      },
+      "reglementation": [
+        "Agrément Ministère de l'Éducation Nationale (écoles)",
+        "Accréditation OFPPT pour la formation professionnelle",
+        "Registre de Commerce + RC",
+        "Convention collective de l'enseignement privé",
+        "Locaux conformes aux normes de sécurité et d'accessibilité"
+      ],
+      "opportunites": [
+        "Plan gouvernemental : 1 million de bénéficiaires de formation/an",
+        "Diaspora marocaine à l'étranger : cours langue arabe à distance",
+        "Partenariats entreprises pour la formation continue (plan de formation)",
+        "Certification internationale (Microsoft, Cisco) très demandée"
+      ],
+      "menaces": [
+        "Fuite des cerveaux — formateurs qualifiés partent à l'étranger",
+        "Concurrence des formations gratuites en ligne (Coursera, YouTube)",
+        "Dépendance aux cycles académiques — saisonnalité forte",
+        "Réglementation changeante (agréments révisés régulièrement)"
+      ],
+      "seuil_rentabilite_moyen_mois": 5,
+      "investissement_initial_min_mad": 30000,
+      "investissement_initial_max_mad": 200000,
+      "nb_moyen_concurrents_par_quartier": 4,
+      "taux_survie_3ans_pct": 68
+    }
+  },
+
+  "villes_maroc": {
+    "casablanca": {
+      "population": 3752000,
+      "region": "Casablanca-Settat",
+      "pouvoir_achat_index": 0.92,
+      "pib_par_habitant_usd": 5800,
+      "secteurs_dynamiques": ["services_numeriques", "commerce_alimentaire", "industrie", "finance", "transport"],
+      "loyer_commercial_moyen_mad_m2_mois": 180,
+      "salaire_moyen_mad": 5500,
+      "taux_chomage_pct": 12.3,
+      "atouts": [
+        "Première ville économique du Maroc (50% du PIB industriel)",
+        "Hub logistique (port Tanger Med accessible, aéroport CMN)",
+        "Classe moyenne la plus importante du Maroc",
+        "Zone franche Casanearshore (offshoring IT)"
+      ],
+      "defis": [
+        "Coûts immobiliers très élevés",
+        "Embouteillages chroniques",
+        "Compétition très forte dans tous les secteurs"
+      ]
+    },
+    "rabat": {
+      "population": 577827,
+      "region": "Rabat-Salé-Kénitra",
+      "pouvoir_achat_index": 0.88,
+      "pib_par_habitant_usd": 5200,
+      "secteurs_dynamiques": ["services_numeriques", "education_formation", "commerce_alimentaire", "artisanat"],
+      "loyer_commercial_moyen_mad_m2_mois": 150,
+      "salaire_moyen_mad": 5200,
+      "taux_chomage_pct": 10.1,
+      "atouts": [
+        "Capitale administrative — nombreux fonctionnaires (clients stables)",
+        "Technopark Rabat (écosystème startup)",
+        "UNESCO Ville Créative — artisanat et culture valorisés",
+        "Population éduquée (concentration d'universités)"
+      ],
+      "defis": [
+        "Marché plus petit que Casablanca",
+        "Dépendance à la fonction publique (cycle budgétaire)",
+        "Moins de culture entrepreneuriale que Casa"
+      ]
+    },
+    "tanger": {
+      "population": 947952,
+      "region": "Tanger-Tétouan-Al Hoceïma",
+      "pouvoir_achat_index": 0.72,
+      "pib_par_habitant_usd": 4100,
+      "secteurs_dynamiques": ["industrie", "transport", "tourisme", "commerce_alimentaire"],
+      "loyer_commercial_moyen_mad_m2_mois": 110,
+      "salaire_moyen_mad": 3800,
+      "taux_chomage_pct": 13.7,
+      "atouts": [
+        "Port Tanger Med — 1er port africain (logistique en plein essor)",
+        "Zone franche industrielle (Renault, Stellantis, Boeing)",
+        "Tourisme (transit Europe-Afrique, ferries Espagne)",
+        "Croissance démographique rapide"
+      ],
+      "defis": [
+        "Coût de la vie en hausse (gentrification zones touristiques)",
+        "Infrastructure urbaine sous pression",
+        "Dépendance à la logistique industrielle (cycles mondiaux)"
+      ]
+    },
+    "marrakech": {
+      "population": 928850,
+      "region": "Marrakech-Safi",
+      "pouvoir_achat_index": 0.68,
+      "pib_par_habitant_usd": 3700,
+      "secteurs_dynamiques": ["tourisme", "restauration", "artisanat", "education_formation"],
+      "loyer_commercial_moyen_mad_m2_mois": 130,
+      "salaire_moyen_mad": 3500,
+      "taux_chomage_pct": 15.2,
+      "atouts": [
+        "1ère destination touristique du Maroc (5M touristes/an)",
+        "Palais des Congrès — MICE en développement",
+        "Artisanat et gastronomie de renommée mondiale",
+        "Aéroport Menara — vols directs Europe/Golfe"
+      ],
+      "defis": [
+        "Forte saisonnalité (été très chaud, réduction activité)",
+        "Pénurie de main-d'oeuvre qualifiée (cuisine, hôtellerie)",
+        "Concurrence intense dans le tourisme (riads, restaurants)"
+      ]
+    },
+    "agadir": {
+      "population": 600000,
+      "region": "Souss-Massa",
+      "pouvoir_achat_index": 0.70,
+      "pib_par_habitant_usd": 4000,
+      "secteurs_dynamiques": ["tourisme", "agriculture", "commerce_alimentaire", "transport"],
+      "loyer_commercial_moyen_mad_m2_mois": 95,
+      "salaire_moyen_mad": 3600,
+      "taux_chomage_pct": 14.0,
+      "atouts": [
+        "Leader de l'agriculture intensive (tomates, agrumes — export UE)",
+        "Tourisme balnéaire (Sol, Sahel, beaches)",
+        "Port pêche — 1er port sardinier monde",
+        "Zone Franche Export de Souss-Massa"
+      ],
+      "defis": [
+        "Stress hydrique important (agriculture intensive)",
+        "Dépendance au secteur agricole (aléas climatiques)",
+        "Marché local limité (population moins dense que Casa)"
+      ]
+    },
+    "fes": {
+      "population": 1150000,
+      "region": "Fès-Meknès",
+      "pouvoir_achat_index": 0.65,
+      "pib_par_habitant_usd": 3200,
+      "secteurs_dynamiques": ["artisanat", "tourisme", "education_formation", "commerce_alimentaire"],
+      "loyer_commercial_moyen_mad_m2_mois": 80,
+      "salaire_moyen_mad": 3200,
+      "taux_chomage_pct": 16.5,
+      "atouts": [
+        "Médina classée UNESCO — capital culturel fort",
+        "Capitale mondiale de l'artisanat (cuir, zellige, broderie)",
+        "Université Qarawiyyin — ville universitaire",
+        "Coûts d'exploitation parmi les plus bas du Maroc"
+      ],
+      "defis": [
+        "Économie locale plus faible que l'axe Casa-Rabat",
+        "Secteur informel très présent (concurrence déloyale)",
+        "Chômage des jeunes élevé (31% moins de 25 ans)"
+      ]
+    },
+    "meknes": {
+      "population": 835700,
+      "region": "Fès-Meknès",
+      "pouvoir_achat_index": 0.63,
+      "pib_par_habitant_usd": 2900,
+      "secteurs_dynamiques": ["agriculture", "artisanat", "commerce_alimentaire"],
+      "loyer_commercial_moyen_mad_m2_mois": 70,
+      "salaire_moyen_mad": 3000,
+      "taux_chomage_pct": 17.0,
+      "atouts": [
+        "Région agricole fertile (olives, vignes, céréales)",
+        "Coût de la vie le plus bas parmi les grandes villes",
+        "Patrimoine historique — potentiel touristique sous-exploité"
+      ],
+      "defis": [
+        "Faible dynamisme économique comparé à l'axe atlantique",
+        "Exode rural vers Casablanca et Rabat",
+        "Manque d'infrastructures industrielles modernes"
+      ]
+    },
+    "oujda": {
+      "population": 494252,
+      "region": "Oriental",
+      "pouvoir_achat_index": 0.60,
+      "pib_par_habitant_usd": 2700,
+      "secteurs_dynamiques": ["commerce_alimentaire", "transport", "services_numeriques"],
+      "loyer_commercial_moyen_mad_m2_mois": 65,
+      "salaire_moyen_mad": 2900,
+      "taux_chomage_pct": 18.5,
+      "atouts": [
+        "Porte d'entrée vers l'Algérie (commerce transfrontalier)",
+        "Université Mohammed Premier — population étudiante",
+        "Faibles coûts opérationnels"
+      ],
+      "defis": [
+        "Frontière avec l'Algérie fermée — frein au commerce régional",
+        "Éloignement des centres économiques atlantiques",
+        "Taux de chômage parmi les plus élevés du Maroc"
+      ]
+    },
+    "kenitra": {
+      "population": 431282,
+      "region": "Rabat-Salé-Kénitra",
+      "pouvoir_achat_index": 0.67,
+      "pib_par_habitant_usd": 3300,
+      "secteurs_dynamiques": ["industrie", "commerce_alimentaire", "transport"],
+      "loyer_commercial_moyen_mad_m2_mois": 85,
+      "salaire_moyen_mad": 3400,
+      "taux_chomage_pct": 14.8,
+      "atouts": [
+        "Zone industrielle forte (câblage automobile pour l'export)",
+        "Proximité Rabat (axe économique porteur)",
+        "Port fluvial sur le Sebou"
+      ],
+      "defis": [
+        "Ville dortoir — dépendante de l'axe Rabat-Casa",
+        "Image moins attractive pour les investisseurs que les grandes villes"
+      ]
+    },
+    "tetouan": {
+      "population": 380787,
+      "region": "Tanger-Tétouan-Al Hoceïma",
+      "pouvoir_achat_index": 0.66,
+      "pib_par_habitant_usd": 3100,
+      "secteurs_dynamiques": ["tourisme", "commerce_alimentaire", "artisanat"],
+      "loyer_commercial_moyen_mad_m2_mois": 75,
+      "salaire_moyen_mad": 3100,
+      "taux_chomage_pct": 15.5,
+      "atouts": [
+        "Proximité Tanger (hub logistique)",
+        "Médina andalouse — patrimoine UNESCO",
+        "Tourisme côtier (Martil, Cabo Negro)"
+      ],
+      "defis": [
+        "Économie dans l'ombre de Tanger",
+        "Commerce informel important"
+      ]
+    },
+    "sale": {
+      "population": 890000,
+      "region": "Rabat-Salé-Kénitra",
+      "pouvoir_achat_index": 0.72,
+      "pib_par_habitant_usd": 3500,
+      "secteurs_dynamiques": ["commerce_alimentaire", "artisanat", "education_formation"],
+      "loyer_commercial_moyen_mad_m2_mois": 90,
+      "salaire_moyen_mad": 3700,
+      "taux_chomage_pct": 13.0,
+      "atouts": [
+        "Conurbation Rabat-Salé — bassin de consommation important",
+        "Coûts plus bas que Rabat tout en étant très proche",
+        "Forte tradition artisanale (tapis, dinanderie)"
+      ],
+      "defis": [
+        "Réputation moins favorable que Rabat pour le commerce premium",
+        "Infrastructure routière en retard sur la demande"
+      ]
+    }
+  },
+
+  "indicateurs_macro_maroc_2024": {
+    "pib_milliards_usd": 142,
+    "croissance_pib_pct": 3.1,
+    "inflation_pct": 4.2,
+    "taux_chomage_national_pct": 13.0,
+    "taux_bancarisation_pct": 52,
+    "penetration_internet_pct": 88,
+    "penetration_mobile_pct": 132,
+    "classe_moyenne_pct_population": 35,
+    "population_urbaine_pct": 64,
+    "salaire_minimum_smig_mad_mois": 3111,
+    "is_pme_pct": 20,
+    "tva_standard_pct": 20,
+    "sources": ["HCP 2024", "Bank Al-Maghrib Rapport Annuel 2023", "AMIC 2024"]
+  }
+}
